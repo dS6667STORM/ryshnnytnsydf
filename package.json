@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": { "build": "rm -rf public/scramjet public/controller public/libcurl && cp -r node_modules/@mercuryworkshop/scramjet/dist public/scramjet && cp -r node_modules/@mercuryworkshop/scramjet-controller/dist public/controller && cp -r node_modules/@mercuryworkshop/libcurl-transport/dist public/libcurl" },
+  "dependencies": {
+    "@mercuryworkshop/scramjet-controller": "latest",
+    "@mercuryworkshop/libcurl-transport": "latest"
+  }
+}

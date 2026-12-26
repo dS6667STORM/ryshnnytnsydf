@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathTube</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <button id="menu" class="icon" aria-label="Menu">☰</button>
+  <a class="logo" href="#"><span>π</span>MathTube</a>
+  <form id="search"><input id="q" placeholder="Search videos (press /)" aria-label="Search"><button aria-label="Search">Search</button></form>
+</header>
+<nav>
+  <a href="#" data-tab="home"><i>🏠</i>Home</a>
+  <a href="#shorts" data-tab="shorts"><i>📱</i>Shorts</a>
+  <hr>
+  <a href="#search/algebra"><i>➗</i>Algebra</a>
+  <a href="#search/geometry"><i>📐</i>Geometry</a>
+  <a href="#search/calculus"><i>∫</i>Calculus</a>
+</nav>
+<main>
+  <section id="browse">
+    <div class="hero" id="hero"><h2>What are we solving today?</h2><p>Pick a topic below, or search for the problem you’re stuck on.</p><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path class="axis" d="M0 80H300M150 0V160"/><path d="M0 80C25 0 50 0 75 80S125 160 150 80S200 0 225 80S275 160 300 80"/></svg></div>
+    <div class="chips"><a href="#">All</a><a href="#search/algebra">Algebra</a><a href="#search/geometry">Geometry</a><a href="#search/calculus">Calculus</a><a href="#search/math%20puzzles">Math puzzles</a></div>
+    <div id="grid"></div>
+    <p id="status" role="status"></p>
+    <button id="more" class="pill" hidden>Show more</button>
+  </section>
+  <section id="watch" hidden>
+    <div>
+      <iframe id="player" title="Video player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <h1 id="title"></h1>
+      <div class="meta"><span class="avatar" id="avatar"></span><b id="channel"></b><button class="pill" id="theater" aria-pressed="false">Theater mode</button><button class="pill" id="share">Copy link</button></div>
+      <p id="desc"></p>
+    </div>
+    <aside id="related"></aside>
+  </section>
+</main>
+<script src="/scramjet/scramjet.js"></script>
+<script src="/controller/controller.api.js"></script>
+<script src="/libcurl/index.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathTube</title>
+<meta name="theme-color" content="#050507">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -14,27 +17,34 @@
   <form id="search"><input id="q" placeholder="Search videos (press /)" aria-label="Search"><button aria-label="Search">Search</button></form>
 </header>
 <nav>
-  <a href="#" data-tab="home"><i>🏠</i>Home</a>
-  <a href="#shorts" data-tab="shorts"><i>📱</i>Shorts</a>
+  <a href="#" data-tab="home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></i>Home</a>
+  <a href="#shorts" data-tab="shorts"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2zM11 18h2"/></svg></i>Shorts</a>
+  <a href="#live"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v2M8 8a6 6 0 000 8M16 8a6 6 0 010 8M5 5a10 10 0 000 14M19 5a10 10 0 010 14"/></svg></i>Live</a>
+  <a href="#saved"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i>Saved</a>
+  <a href="#history"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2"/></svg></i>History</a>
   <hr>
-  <a href="#search/algebra"><i>➗</i>Algebra</a>
-  <a href="#search/geometry"><i>📐</i>Geometry</a>
-  <a href="#search/calculus"><i>∫</i>Calculus</a>
+  <a href="#search/algebra"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 6h.01M12 18h.01"/></svg></i>Algebra</a>
+  <a href="#search/geometry"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16h15zM9 13v3h3"/></svg></i>Geometry</a>
+  <a href="#search/calculus"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4c-6-1-2 17-8 16"/></svg></i>Calculus</a>
 </nav>
 <main>
   <section id="browse">
     <div class="hero" id="hero"><h2>What are we solving today?</h2><p>Pick a topic below, or search for the problem you’re stuck on.</p><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path class="axis" d="M0 80H300M150 0V160"/><path d="M0 80C25 0 50 0 75 80S125 160 150 80S200 0 225 80S275 160 300 80"/></svg></div>
-    <div class="chips"><a href="#">All</a><a href="#search/algebra">Algebra</a><a href="#search/geometry">Geometry</a><a href="#search/calculus">Calculus</a><a href="#search/math%20puzzles">Math puzzles</a></div>
+    <div class="chips"><a href="#">All</a><a href="#search/algebra">Algebra</a><a href="#search/geometry">Geometry</a><a href="#search/calculus">Calculus</a><a href="#search/math%20puzzles">Math puzzles</a><a href="#search/music">Music</a><a href="#search/gaming">Gaming</a><a href="#search/news">News</a><a href="#search/sports">Sports</a></div>
+    <button id="clear" class="pill" hidden>Clear history</button>
     <div id="grid"></div>
     <p id="status" role="status"></p>
     <button id="more" class="pill" hidden>Show more</button>
+    <p style="text-align:center;color:var(--dim)"><a href="/about.html">About and privacy</a></p>
   </section>
   <section id="watch" hidden>
     <div>
       <iframe id="player" title="Video player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       <h1 id="title"></h1>
-      <div class="meta"><span class="avatar" id="avatar"></span><b id="channel"></b><button class="pill" id="theater" aria-pressed="false">Theater mode</button><button class="pill" id="share">Copy link</button></div>
+      <p id="loading" role="status" hidden>Starting player…</p>
+      <div class="meta"><span class="avatar" id="avatar"></span><b id="channel"></b><button class="pill" id="prev">‹ Previous</button><button class="pill" id="next">Next ›</button><button class="pill" id="save">☆ Save</button><button class="pill" id="theater" aria-pressed="false">Theater mode</button><button class="pill" id="share">Copy link</button></div>
       <p id="desc"></p>
+      <div id="comments"></div>
     </div>
     <aside id="related"></aside>
   </section>

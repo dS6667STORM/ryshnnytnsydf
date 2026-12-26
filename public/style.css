@@ -57,3 +57,35 @@ nav hr,#menu,.logo,#theater,.hero svg{display:none}
 main,.mini main{margin-left:0;padding:64px 12px 76px}
 #grid.shorts{grid-template-columns:1fr 1fr;gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Black obsidian */
+:root{--bg:#050507;--panel:#111116;--line:#292930;--text:#f4f4f6;--dim:#9b9ba6;--hi:#e8e8ee}
+body{background:radial-gradient(120% 70% at 80% 0,#1d1d27,transparent 60%),#050507 fixed}
+body::after{display:none}
+header{background:#050507d9}
+.hero,.card img,#player{box-shadow:0 12px 32px #0008}
+.hero{background:linear-gradient(140deg,#1a1a22,#09090c 60%)}
+.avatar{background:#2d2d38}
+#clear{margin:8px 0}
+.shorts .card img{border-radius:20px}
+#watch.tall #player{max-height:72vh;width:auto;height:72vh;max-width:100%}
+@media(max-width:700px){nav a[href^="#search"]{display:none}}
+nav i{height:22px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#comments p{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-bottom:10px}@media(max-width:700px){nav a{padding:8px 4px}}
+
+/* Polish */
+body{-webkit-font-smoothing:antialiased}
+header{border-color:#ffffff12}
+.hero{border-radius:28px;border-color:#ffffff1a;background:radial-gradient(90% 120% at 100% 0,#34344a80,transparent 60%),linear-gradient(140deg,#17171f,#08080b)}
+.chips a,.pill,#search{border-color:#ffffff17;background:#ffffff0a}
+.chips a.on{background:var(--hi)}
+.card{display:block;animation:up .35s ease both;transition:scale .12s}
+.card:active{scale:.98}
+.card img{border-radius:20px;outline:1px solid #ffffff14;outline-offset:-1px}
+.card:hover img,.card:focus-visible img{transform:translateY(-3px);box-shadow:0 16px 36px #000c}
+.avatar{border-radius:50%;background:linear-gradient(135deg,#4b4b60,#22222c)}
+#player{border-radius:20px}
+#desc{border:1px solid #ffffff12}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:700px){nav,.mini nav{background:#08080bf2;backdrop-filter:blur(16px);height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+nav a,.mini nav a{border-radius:14px;margin:5px 0}nav a.on{box-shadow:none;background:#ffffff14}}

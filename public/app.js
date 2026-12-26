@@ -53,6 +53,15 @@ async function api(path, params) {
 let ready;
 function startProxy() {
   return ready ||= (async () => {
+    // Service workers need HTTPS and a browser that allows them; otherwise use YouTube's own embed.
+    if (!("serviceWorker" in navigator)) {
+      if (location.protocol === "http:" && !["localhost", "127.0.0.1"].includes(location.hostname)) {
+        location.protocol = "https:";
+        return new Promise(() => {});
+      }
+      frame = { go: url => { $("player").src = url; } };
+      return;
+    }
     const reg = await navigator.serviceWorker.register("/sw.js");
     await navigator.serviceWorker.ready;
     const controller = new $scramjetController.Controller({
